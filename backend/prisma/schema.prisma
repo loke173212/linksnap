@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Url {
+  id          Int       @id @default(autoincrement())
+  originalUrl String
+  shortCode   String    @unique
+  clicks      Int       @default(0)
+  createdAt   DateTime  @default(now())
+  expiresAt   DateTime?
+  password    String?
+  isPrivate   Boolean   @default(false)
+  maxClicks   Int?
+  tags        String[]  @default([])
+}

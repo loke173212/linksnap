@@ -1,0 +1,142 @@
+.form-container {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.form-label {
+  font-size: 0.75rem;
+  color: #666;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 0.75rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.form-input {
+  flex: 1;
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 10px;
+  padding: 0.875rem 1rem;
+  color: #f0ede8;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus { border-color: #555; }
+.form-input::placeholder { color: #444; }
+
+.form-button {
+  background: #f0ede8;
+  color: #0a0a0a;
+  border: none;
+  border-radius: 10px;
+  padding: 0.875rem 1.5rem;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.form-button:hover { opacity: 0.9; }
+.form-button:active { transform: scale(0.97); }
+.form-button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.form-input-error { border-color: #e05555 !important; }
+
+.form-error {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #e05555;
+  font-family: 'DM Mono', monospace;
+}
+
+.form-advanced-toggle {
+  background: none;
+  border: none;
+  color: #555;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  margin-top: 0.875rem;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.form-advanced-toggle:hover { color: #888; }
+
+.form-advanced {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  border-top: 1px solid #1e1e1e;
+  padding-top: 1rem;
+}
+
+.form-advanced-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  font-size: 0.7rem;
+  color: #555;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+
+.form-input-sm {
+  background: #0a0a0a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  padding: 0.625rem 0.75rem;
+  color: #f0ede8;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.form-input-sm:focus { border-color: #555; }
+.form-input-sm::placeholder { color: #444; }
+
+/* Fix datetime-local icon color */
+.form-input-sm::-webkit-calendar-picker-indicator { filter: invert(0.4); cursor: pointer; }
+
+.form-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #666;
+  font-family: 'DM Mono', monospace;
+  cursor: pointer;
+}
+
+.form-checkbox-label input[type="checkbox"] {
+  accent-color: #f0ede8;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
