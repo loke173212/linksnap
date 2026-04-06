@@ -29,5 +29,10 @@
     "express-rate-limit": "^8.3.2",
     "helmet": "^8.1.0",
     "prisma": "^7.5.0"
-  }
+  },
+  "scripts": {
+    "dev": "ts-node src/index.ts",
+    "build": "tsc",
+    "start": "npx prisma migrate deploy && node dist/index.js"
+}
 }

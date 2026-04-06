@@ -16,7 +16,7 @@ interface UrlCardProps {
 }
 
 function UrlCard({ id, originalUrl, shortCode, clicks, expiresAt, hasPassword, isPrivate, maxClicks, tags, onDelete, onEdit }: UrlCardProps) {
-  const shortUrl = `http://localhost:3000/${shortCode}`;
+  const shortUrl = `${import.meta.env.VITE_API_URL}/${shortCode}`;
   const [editing, setEditing] = useState(false);
   const [editValue, setEditValue] = useState(originalUrl);
   const [editError, setEditError] = useState<string | null>(null);
@@ -27,7 +27,7 @@ function UrlCard({ id, originalUrl, shortCode, clicks, expiresAt, hasPassword, i
 
   async function handleSaveEdit() {
     if (!editValue || editValue === originalUrl) { setEditing(false); return; }
-    const res = await fetch(`http://localhost:3000/urls/${id}`, {
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/urls/${id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ originalUrl: editValue }),

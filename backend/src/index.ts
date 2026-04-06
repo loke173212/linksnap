@@ -14,8 +14,8 @@ const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || "http://localhost:5173";
 app.use(helmet({ contentSecurityPolicy: false }));
 
 app.use(cors({
-    origin: FRONTEND_ORIGIN,
-    methods: ["GET", "POST", "DELETE", "PATCH"],
+    origin: ["http://localhost", "http://localhost:5173", "http://localhost:80"],
+    credentials: true
 }));
 
 app.use(express.json());

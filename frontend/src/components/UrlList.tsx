@@ -23,13 +23,13 @@ function UrlList({ refresh }: UrlListProps) {
   const [activeTag, setActiveTag] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch("http://localhost:3000/urls")
+    fetch(`${import.meta.env.VITE_API_URL}/urls`)
       .then((res) => res.json())
       .then((data) => { setUrls(data); setIsLoading(false); });
   }, [refresh]);
 
   async function handleDelete(id: number) {
-    await fetch(`http://localhost:3000/urls/${id}`, { method: "DELETE" });
+    await fetch(`${import.meta.env.VITE_API_URL}/urls/${id}`, { method: "DELETE" });
     setUrls(urls.filter((u) => u.id !== id));
   }
 
